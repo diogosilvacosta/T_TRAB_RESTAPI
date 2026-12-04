@@ -37,11 +37,12 @@ npm run mock-server
 
 - API: `http://localhost:3000/alunos` e `http://localhost:3000/cursos`
 - Frontend: `http://localhost:3000` (servido pelo JSON-server com `--static`)
+- Em `localhost`/`127.0.0.1` o frontend usa o JSON-server; online usa a API do Render
 
 ### API real (Express + MongoDB Atlas)
 
 1. Criar `backend/.env` com a variável `MONGO_URI` (ver `backend/.env.example`)
-2. Passar os dados do `bd.json` para o Atlas: `npm run seed`
+2. Passar os dados do `bd.json` para o Atlas: `npm run seed` (apaga e repõe as coleções)
 3. Iniciar: `npm run backend`
 
 - API: `http://localhost:5000/api/alunos` e `http://localhost:5000/api/cursos`
@@ -54,13 +55,16 @@ npm run mock-server
 | GET | /alunos | Listar alunos |
 | GET | /alunos/:id | Obter um aluno |
 | POST | /alunos | Criar aluno |
-| PUT | /alunos/:id | Atualizar aluno |
-| PATCH | /alunos/:id | Atualizar parcialmente |
+| PUT | /alunos/:id | Substituir aluno (envia todos os campos) |
+| PATCH | /alunos/:id | Atualizar só os campos enviados |
 | DELETE | /alunos/:id | Apagar aluno |
 | GET | /cursos | Listar cursos |
 | GET | /cursos/:id | Obter um curso |
 
 Na API real os endpoints têm o prefixo `/api` (ex.: `/api/alunos`).
+
+Códigos de resposta da API real: `200` OK, `201` criado, `400` id ou dados inválidos,
+`404` aluno/curso/rota não encontrado, `500` erro no servidor.
 
 ## Testes (Postman)
 
