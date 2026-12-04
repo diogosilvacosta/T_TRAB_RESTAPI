@@ -23,6 +23,14 @@ const options = {
             anoCurricular: { type: 'number', example: 2 },
             idade: { type: 'number', example: 21 }
           }
+        },
+        Curso: {
+          type: 'object',
+          required: ['id', 'nomeDoCurso'],
+          properties: {
+            id: { type: 'number', example: 1 },
+            nomeDoCurso: { type: 'string', example: 'Engenharia de Redes e Sistemas de Computadores' }
+          }
         }
       }
     }
