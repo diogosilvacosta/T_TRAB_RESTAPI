@@ -12,6 +12,12 @@ const ctrl = require('../controllers/cursoController');
  *     responses:
  *       200:
  *         description: Lista de cursos
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Curso'
  */
 router.get('/cursos', ctrl.listarCursos);
 
@@ -30,6 +36,10 @@ router.get('/cursos', ctrl.listarCursos);
  *     responses:
  *       200:
  *         description: Curso encontrado
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Curso'
  *       404:
  *         description: Curso não encontrado
  */

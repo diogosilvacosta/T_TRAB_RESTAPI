@@ -12,6 +12,12 @@ const ctrl = require('../controllers/alunoController');
  *     responses:
  *       200:
  *         description: Lista de alunos
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Aluno'
  *   post:
  *     summary: Criar um aluno
  *     tags: [Alunos]
@@ -37,6 +43,7 @@ router.post('/alunos', ctrl.criarAluno);
  *     - in: path
  *       name: id
  *       required: true
+ *       description: _id do MongoDB (24 caracteres hexadecimais)
  *       schema:
  *         type: string
  *   get:
@@ -45,10 +52,12 @@ router.post('/alunos', ctrl.criarAluno);
  *     responses:
  *       200:
  *         description: Aluno encontrado
+ *       400:
+ *         description: ID ou dados inválidos
  *       404:
  *         description: Aluno não encontrado
  *   put:
- *     summary: Atualizar um aluno
+ *     summary: Substituir um aluno (todos os campos obrigatórios)
  *     tags: [Alunos]
  *     requestBody:
  *       required: true
@@ -59,6 +68,8 @@ router.post('/alunos', ctrl.criarAluno);
  *     responses:
  *       200:
  *         description: Aluno atualizado
+ *       400:
+ *         description: ID ou dados inválidos
  *       404:
  *         description: Aluno não encontrado
  *   patch:
@@ -73,6 +84,8 @@ router.post('/alunos', ctrl.criarAluno);
  *     responses:
  *       200:
  *         description: Aluno atualizado
+ *       400:
+ *         description: ID ou dados inválidos
  *       404:
  *         description: Aluno não encontrado
  *   delete:
@@ -81,6 +94,8 @@ router.post('/alunos', ctrl.criarAluno);
  *     responses:
  *       200:
  *         description: Aluno apagado
+ *       400:
+ *         description: ID ou dados inválidos
  *       404:
  *         description: Aluno não encontrado
  */
