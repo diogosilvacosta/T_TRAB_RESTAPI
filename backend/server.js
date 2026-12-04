@@ -28,6 +28,11 @@ app.get('/', (req, res) => {
   res.json({ message: 'API RESTful - Gestão de Alunos e Cursos', docs: '/api-docs' });
 });
 
+// Rotas que não existem respondem em JSON (e não com a página HTML do Express)
+app.use((req, res) => {
+  res.status(404).json({ error: `Rota não encontrada: ${req.method} ${req.originalUrl}` });
+});
+
 // Iniciar servidor
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {

@@ -85,7 +85,7 @@ router.post('/alunos', ctrl.criarAluno);
  *         description: Aluno não encontrado
  */
 router.get('/alunos/:id', ctrl.obterAluno);
-router.put('/alunos/:id', ctrl.atualizarAluno);
+router.put('/alunos/:id', ctrl.substituirAluno);
 router.patch('/alunos/:id', ctrl.atualizarAluno);
 router.delete('/alunos/:id', ctrl.apagarAluno);
 
